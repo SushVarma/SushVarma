@@ -1,0 +1,67 @@
+name: Ask Maybe
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  answer:
+    if: contains(github.event.issue.labels.*.name, 'ask-maybe')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            // Fixed, verified answers only. The issue body is untrusted input:
+            // it is matched against this allowlist by exact key lookup and never
+            // interpolated into a shell command, a script, or a regex pattern.
+            const ANSWERS = {
+              "What's nlucron?":
+                "nlucron is the multi-tenant RAG backbone I designed and built solo at my current " +
+                "company — ingestion, retrieval, provider-agnostic model routing. It's private " +
+                "company code, so there's no public link, but the \"Check the source\" panels in this " +
+                "README show the same patterns in projects I can actually show you.",
+              "Why 'deterministic core, LLM at the edges'?":
+                "Because I don't trust a model to make a call I can't explain without mentioning it. " +
+                "Scoring and routing stay plain Python; the LLM only drafts the sentence. SPACY's router " +
+                "and renew_intel's risk score (both linked above) are real examples, not a slogan.",
+              "Is the 489x number real?":
+                "Yes. 22s cold to ~45ms warm, same query, same 24,000+ vector corpus — a cached layer, " +
+                "not a bigger machine. I built the eval harness that measured it and can walk through " +
+                "the methodology.",
+              "Are you open to new roles?":
+                "Yes — AI Agentic Engineer / GenAI roles. Email's at the bottom of the README and I " +
+                "respond fast.",
+              "What do you do outside of work?":
+                "Webtoons and dramas most days, early Japanese and Korean on the side, protecting my " +
+                "sleep on purpose, and family time I don't schedule around work.",
+            };
+
+            const FALLBACK =
+              "I don't know — that's not in Maybe's verified set, so I'd rather say that than guess. " +
+              "Email sushvarma2@gmail.com and ask the actual human.";
+
+            const body = context.payload.issue.body || "";
+            const match = body.match(/###\s*Question\s*\n+\s*(.+)/i);
+            const question = match ? match[1].trim() : "";
+            const answer = Object.prototype.hasOwnProperty.call(ANSWERS, question)
+              ? ANSWERS[question]
+              : FALLBACK;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🫧 **Maybe:** ${answer}`,
+            });
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed",
+              state_reason: "completed",
+            });

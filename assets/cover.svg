@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="100%" role="img" aria-labelledby="coverTitle coverDesc">
+  <title id="coverTitle">The Gutter — cover panel</title>
+  <desc id="coverDesc">An ink-wash comic panel at 2 AM. The panel cracks open down the middle and an ink-blot creature named Maybe peeks out through the gap. Caption: I build systems that aren't allowed to guess.</desc>
+  <style>
+    .panelFrame { fill: #080E20; }
+    .paper { fill: #F4EEE2; }
+    .ink { fill: #121212; }
+    .clock { font-family: 'Courier New', ui-monospace, monospace; fill: #080E20; opacity: 0.55; font-size: 15px; }
+    .caption { font-family: 'Courier New', ui-monospace, monospace; fill: #F4EEE2; font-size: 20px; }
+    .sub { font-family: ui-sans-serif, system-ui, sans-serif; fill: #69D8FF; font-size: 12px; letter-spacing: 1px; }
+
+    .splitL, .splitR { transform-box: fill-box; transform-origin: center; }
+    .splitL { animation: openL 5s ease-in-out infinite; }
+    .splitR { animation: openR 5s ease-in-out infinite; }
+    .maybe { transform-box: fill-box; transform-origin: 50% 100%; animation: peek 5s ease-in-out infinite; }
+    .eye { animation: blink 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .moon { animation: glow 6s ease-in-out infinite; }
+
+    @keyframes openL {
+      0%, 60%, 100% { transform: translateX(0); }
+      30% { transform: translateX(-10px); }
+    }
+    @keyframes openR {
+      0%, 60%, 100% { transform: translateX(0); }
+      30% { transform: translateX(10px); }
+    }
+    @keyframes peek {
+      0%, 55%, 100% { transform: translateY(26px); }
+      30% { transform: translateY(0px); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.85; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .splitL, .splitR, .maybe, .eye, .moon { animation: none !important; }
+      .maybe { transform: translateY(8px); }
+    }
+  </style>
+
+  <rect class="panelFrame" x="0" y="0" width="900" height="380" rx="6"/>
+  <rect class="paper" x="14" y="14" width="872" height="352" rx="2"/>
+
+  <circle class="moon" cx="796" cy="64" r="26" fill="#080E20" opacity="0.6"/>
+  <text class="clock" x="40" y="50">02:00</text>
+  <text class="sub" x="40" y="70">// SYSTEM.IDLE — NO ONE ASKED MAYBE ANYTHING YET</text>
+
+  <line x1="450" y1="100" x2="450" y2="330" stroke="#080E20" stroke-width="2" opacity="0.25"/>
+
+  <g class="splitL">
+    <rect class="panelFrame" x="0" y="0" width="450" height="380"/>
+    <rect class="paper" x="14" y="14" width="422" height="352"/>
+    <text class="clock" x="40" y="50">02:00</text>
+    <text class="sub" x="40" y="70">// SYSTEM.IDLE</text>
+  </g>
+  <g class="splitR">
+    <rect class="panelFrame" x="450" y="0" width="450" height="380"/>
+    <rect class="paper" x="464" y="14" width="422" height="352"/>
+    <circle class="moon" cx="796" cy="64" r="26" fill="#080E20" opacity="0.6"/>
+  </g>
+
+  <g class="maybe">
+    <path class="ink" d="M450 260
+      C 420 250, 404 220, 414 196
+      C 420 180, 440 168, 450 168
+      C 460 168, 480 180, 486 196
+      C 496 220, 480 250, 450 260 Z"/>
+    <ellipse class="eye" cx="436" cy="206" rx="4.5" ry="6" fill="#F4EEE2"/>
+    <ellipse class="eye" cx="464" cy="206" rx="4.5" ry="6" fill="#F4EEE2"/>
+  </g>
+
+  <rect class="panelFrame" x="0" y="300" width="900" height="80" opacity="0.92"/>
+  <text class="caption" x="450" y="346" text-anchor="middle">&#8220;I build systems that aren&#8217;t allowed to guess.&#8221;</text>
+</svg>
