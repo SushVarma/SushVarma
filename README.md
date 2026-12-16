@@ -51,6 +51,19 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 
 ---
 
+## Stack
+
+| Layer | |
+|---|---|
+| **Intelligence** | LLMs (Bedrock Nova, Qwen2.5, OpenAI, Claude), RAG, structured/schema-validated generation |
+| **AI Systems** | Agentic workflows (planner/summarizer/manager), tool calling, session memory, retrieval evaluation (recall@k, MRR, hit-rate) |
+| **ML / Multimodal** | TensorFlow, PyTorch, on-device vision, Whisper STT, Piper TTS |
+| **Backend** | Python, FastAPI, REST API design, async job orchestration |
+| **Data** | MongoDB, Qdrant, Weaviate, FAISS, ChromaDB, Redis |
+| **Infrastructure** | Docker, AWS (EC2, Bedrock, SSM), GitHub Actions + OIDC CI/CD, Trivy scanning |
+
+---
+
 ## Projects
 
 All personal, public work — not company code. Click a name for the repo.
@@ -65,24 +78,14 @@ All personal, public work — not company code. Click a name for the repo.
 ---
 
 <details>
-<summary><b>Stack</b></summary>
-<br>
-
-**Intelligence** — LLMs (Bedrock Nova, Qwen2.5, OpenAI, Claude), RAG, structured/schema-validated generation
-**AI Systems** — Agentic workflows (planner/summarizer/manager), tool calling, session memory, retrieval evaluation (recall@k, MRR, hit-rate)
-**ML / Multimodal** — TensorFlow, PyTorch, on-device vision, Whisper STT, Piper TTS
-**Backend** — Python, FastAPI, REST API design, async job orchestration
-**Data** — MongoDB, Qdrant, Weaviate, FAISS, ChromaDB, Redis
-**Infrastructure** — Docker, AWS (EC2, Bedrock, SSM), GitHub Actions + OIDC CI/CD, Trivy scanning
-
-</details>
-
-<details>
 <summary><b>Certifications</b></summary>
 <br>
 
+**LangChain Academy**
 - [LangGraph Essentials](https://academy.langchain.com/certificates/vvxhz5nfrx)
 - [Deep Agents](https://academy.langchain.com/certificates/vlfamvs87y)
+
+**Credly**
 - [Conversational AI Compliance](https://www.credly.com/badges/522e5bea-be60-4fe0-aaf0-315ad22a9a20/public_url)
 - [Secure AI/ML Development](https://www.credly.com/badges/24f607d6-cf29-45da-a463-7a7eb543db91/public_url)
 - [Ethics in AI](https://www.credly.com/badges/2ea5839f-b572-4968-a9c5-45dc57a07af0/public_url)
