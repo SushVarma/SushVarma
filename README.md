@@ -55,7 +55,6 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 <img src="assets/maybe-icon.svg" align="left" width="32" alt="Maybe, a small ink-blot creature"> &nbsp;**Maybe** is an ink blot that fills every blank with a confident guess. It's never run a query, read a diff, or waited on a retry — it just guesses, fast and sure of itself. Four claims about how I actually build follow. Maybe guesses first. Then you can check.
 
 <br clear="left">
-<br>
 
 ### Round 1 — does the router even need the model?
 
@@ -181,7 +180,3 @@ That's what most chatbots do, and it's exactly why they get things confidently w
 **sushvarma2@gmail.com** &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;|&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;|&nbsp; [GitHub](https://github.com/SushVarma)
 
 </div>
-
-<br>
-
-<img src="assets/closing.svg" width="100%" alt="A comic panel at night, seam nearly closed, with only a thin sliver of the ink-blot creature Maybe still visible at the crack.">
