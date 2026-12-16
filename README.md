@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/cover.svg" width="100%" alt="An ink-wash comic panel at 2 AM. It cracks open and an ink-blot creature named Maybe peeks through the gap. Caption: I build systems that aren't allowed to guess.">
+
 # Sushma Varma
 ### AI / LLM Engineer
 
@@ -17,17 +19,13 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 | **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine. I built the eval harness that measured it and can walk through the methodology |
 | **45** | security-and-correctness regression tests I added after leading a full remediation pass (auth gaps, SSRF, cross-tenant isolation) |
 
-<details>
-<summary><b>Pick your route</b> — recruiter, engineer, or founder</summary>
-<br>
+**Pick your route** — recruiter, engineer, or founder
 
 | Route | |
 |---|---|
 | **Recruiter / hiring manager** | 1.7 years, first AI hire at my current company, built the infrastructure layer solo, currently serving 100,000+ daily users in production. Contact's above, I respond fast. |
 | **Engineer evaluating the work** | The projects below are real, with real code behind them, not badges. I'd rather you push back on an architecture call than take one at face value. |
 | **Founder / thinking about AI for your product** | I build the unglamorous 80% (retrieval quality, fallback behavior, auth, cost control) that makes the flashy 20% trustworthy enough to actually launch. |
-
-</details>
 
 <br>
 
@@ -77,9 +75,7 @@ All personal, public work — not company code. Click a name for the repo.
 
 ---
 
-<details>
-<summary><b>Certifications</b></summary>
-<br>
+## Certifications
 
 **LangChain Academy**
 - [LangGraph Essentials](https://academy.langchain.com/certificates/vvxhz5nfrx)
@@ -90,7 +86,7 @@ All personal, public work — not company code. Click a name for the repo.
 - [Secure AI/ML Development](https://www.credly.com/badges/24f607d6-cf29-45da-a463-7a7eb543db91/public_url)
 - [Ethics in AI](https://www.credly.com/badges/2ea5839f-b572-4968-a9c5-45dc57a07af0/public_url)
 
-</details>
+---
 
 <div align="center">
 
