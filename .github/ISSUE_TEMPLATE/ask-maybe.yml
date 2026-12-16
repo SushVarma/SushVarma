@@ -16,6 +16,5 @@ body:
         - "Why 'deterministic core, LLM at the edges'?"
         - "Is the 489x number real?"
         - "Are you open to new roles?"
-        - "What do you do outside of work?"
     validations:
       required: true

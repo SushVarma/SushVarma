@@ -15,10 +15,8 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 | | |
 |---|---|
 | **100,000+** | daily users served by a multilingual banking assistant I built (90% intent-routing / translation accuracy) |
-| **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine[^1] |
+| **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine (I built the eval harness that measured it — ask [`Is the 489x number real?`](#ask_maybe) below and I'll walk through it) |
 | **45** | security-and-correctness regression tests I added after leading a full remediation pass (auth gaps, SSRF, cross-tenant isolation) |
-
-[^1]: I built the eval harness that measured this. Ask and I'll walk through it — see [`Is the 489x number real?`](#ask_maybe) below.
 
 <details>
 <summary><b>Pick your route</b> — recruiter, engineer, or founder</summary>
@@ -171,23 +169,7 @@ Pick one and Maybe answers from a fixed, verified set — or says "I don't know,
 
 </div>
 
-<sub>The five preset questions and what they open onto: `nlucron` (private company infra), the "deterministic core" principle, the 489x metric above, role availability, and what's in `Unindexed` below.</sub>
-
----
-
-## Unindexed
-
-Not a claim, not a metric — just the part that doesn't get retrieved:
-
-*I protect my sleep on purpose. I've shipped better code at 9am after real rest than at midnight running on nothing, and I plan around that.*
-
-*Webtoons and dramas, most days — my actual unwind, not a filler hobbies line.*
-
-*Picking up Japanese (N5) and Korean (A1) — partly the dramas' fault, partly just liking the process of getting good at something slowly.*
-
-*Family time is non-negotiable — it's where I recharge, not where I fit work in around.*
-
-<img src="assets/unindexed.svg" width="100%" alt="A mostly blank comic panel with one faint ink smudge in the corner. Caption: not everything is for retrieval.">
+<sub>The four preset questions and what they open onto: `nlucron` (private company infra), the "deterministic core" principle, the 489x metric above, and role availability.</sub>
 
 ---
 
@@ -267,6 +249,8 @@ class LLMFactory:
 
 **sushvarma2@gmail.com** &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;|&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;|&nbsp; [GitHub](https://github.com/SushVarma)
 
-<sub>Full history of the previous README — stats widgets, badges, and all — is kept at <a href="README.previous.md">README.previous.md</a>.</sub>
-
 </div>
+
+<br>
+
+<img src="assets/closing.svg" width="100%" alt="A comic panel at night, seam nearly closed, with only a thin sliver of the ink-blot creature Maybe still visible at the crack.">

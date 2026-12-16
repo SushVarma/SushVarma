@@ -35,9 +35,6 @@ jobs:
               "Are you open to new roles?":
                 "Yes — AI Agentic Engineer / GenAI roles. Email's at the bottom of the README and I " +
                 "respond fast.",
-              "What do you do outside of work?":
-                "Webtoons and dramas most days, early Japanese and Korean on the side, protecting my " +
-                "sleep on purpose, and family time I don't schedule around work.",
             };
 
             const FALLBACK =
