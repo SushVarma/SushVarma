@@ -15,7 +15,7 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 | | |
 |---|---|
 | **100,000+** | daily users served by a multilingual banking assistant I built (90% intent-routing / translation accuracy) |
-| **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine (I built the eval harness that measured it — ask [`Is the 489x number real?`](#ask_maybe) below and I'll walk through it) |
+| **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine. I built the eval harness that measured it and can walk through the methodology |
 | **45** | security-and-correctness regression tests I added after leading a full remediation pass (auth gaps, SSRF, cross-tenant isolation) |
 
 <details>
@@ -149,76 +149,7 @@ That's what most chatbots do, and it's exactly why they get things confidently w
 
 </details>
 
-<br>
-
-<a name="ask_maybe"></a>
-<img src="assets/maybe-icon.svg" align="left" width="32" alt="Maybe, a small ink-blot creature"> &nbsp;
-
-## Ask Maybe
-
-<br clear="left">
-
-Pick one and Maybe answers from a fixed, verified set — or says "I don't know," honestly, for anything else.
-
-> [!TIP]
-> A [GitHub Action](.github/workflows/ask-maybe.yml) replies and closes the issue automatically. The question is matched against an allowlist by exact lookup — never run as code, never interpolated into a shell command.
-
-<div align="center">
-
-**[Ask Maybe a question](https://github.com/SushVarma/SushVarma/issues/new?template=ask-maybe.yml)**
-
-</div>
-
-<sub>The four preset questions and what they open onto: `nlucron` (private company infra), the "deterministic core" principle, the 489x metric above, and role availability.</sub>
-
 ---
-
-<details>
-<summary><b>Architecture, if you want it</b> — the pattern behind <code>nlucron</code>, my company's shared RAG backbone</summary>
-<br>
-
-```mermaid
-flowchart LR
-    A[Ingest: PDF / DOCX / image / web] --> B[OCR + semantic chunking]
-    B --> C[Embed — pluggable provider]
-    C --> D{Vector layer}
-    D -->|live serving| E[(Qdrant · ANN)]
-    D -->|durable + fallback| F[(MongoDB)]
-    E --> G[Retrieve + rerank + fuse]
-    F -.emergency scan.-> G
-    G --> H[LLM generation — provider-agnostic]
-    H --> I[Streamed, guarded, audited response]
-
-    style E fill:#00D9FF,color:#000
-    style F fill:#4CAF50,color:#000
-    style H fill:#FF6B6B,color:#000
-```
-
-```python
-# Illustrative — the shape of a pattern I've implemented across
-# nlucron and the public projects above. Not literal production code.
-
-class LLMFactory:
-    """One switch to move a feature between providers — no rewrite,
-    no redeploy of anything except an env var."""
-
-    def __init__(self, feature: str):
-        self.provider = settings.model_for(feature)  # "bedrock" | "huggingface" | "mock"
-
-    def get_llm(self) -> LLMProvider:
-        match self.provider:
-            case "bedrock":
-                return NovaLLM(model_id=settings.NOVA_MODEL_ID)
-            case "huggingface":
-                return HFLLM(model_id=settings.HF_MODEL_ID)
-            case _:
-                return MockLLM()  # every project I ship runs with zero API keys
-```
-
-> [!IMPORTANT]
-> This snippet is illustrative of the pattern, not a copy-paste of `nlucron`, which is private company code — no link to give.
-
-</details>
 
 <details>
 <summary><b>Stack</b></summary>
