@@ -3,15 +3,20 @@
 <img src="assets/cover.svg" width="100%" alt="An ink-wash comic panel at 2 AM. It cracks open and an ink-blot creature named Maybe peeks through the gap. Caption: I build systems that aren't allowed to guess.">
 
 ### Sushma Varma — AI / LLM Engineer
-📍 Mumbai, India &nbsp;·&nbsp; 🔗 [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;·&nbsp; 💼 [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;·&nbsp; ✉️ sushvarma2@gmail.com
+
+Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;·&nbsp; sushvarma2@gmail.com
 
 </div>
 
+<br>
+
 **Three things worth knowing without clicking anything:**
 
-- 👥 **100,000+** daily users served by a multilingual banking assistant I built (90% intent-routing / translation accuracy)
-- ⚡ **22s → ~45ms** warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine[^1]
-- 🧪 **45** security-and-correctness regression tests I added after leading a full remediation pass (auth gaps, SSRF, cross-tenant isolation)
+| | |
+|---|---|
+| **100,000+** | daily users served by a multilingual banking assistant I built (90% intent-routing / translation accuracy) |
+| **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine[^1] |
+| **45** | security-and-correctness regression tests I added after leading a full remediation pass (auth gaps, SSRF, cross-tenant isolation) |
 
 [^1]: I built the eval harness that measured this. Ask and I'll walk through it — see [`Is the 489x number real?`](#ask_maybe) below.
 
@@ -19,11 +24,11 @@
 <summary><b>Pick your route</b> — recruiter, engineer, or founder</summary>
 <br>
 
-**🧑‍💼 Recruiter / hiring manager** — 1.7 years, first AI hire at my current company, built the infrastructure layer solo, currently serving 100,000+ daily users in production. Contact's above, I respond fast.
+**Recruiter / hiring manager —** 1.7 years, first AI hire at my current company, built the infrastructure layer solo, currently serving 100,000+ daily users in production. Contact's above, I respond fast.
 
-**🧑‍💻 Engineer evaluating the work** — the four rounds below are real projects with real code behind them, not badges. I'd rather you push back on an architecture call than take a claim at face value.
+**Engineer evaluating the work —** the four claims below are real projects with real code behind them, not badges. I'd rather you push back on an architecture call than take one at face value.
 
-**🚀 Founder / thinking about AI for your product** — I build the unglamorous 80% (retrieval quality, fallback behavior, auth, cost control) that makes the flashy 20% trustworthy enough to actually launch.
+**Founder / thinking about AI for your product —** I build the unglamorous 80% (retrieval quality, fallback behavior, auth, cost control) that makes the flashy 20% trustworthy enough to actually launch.
 
 </details>
 
@@ -49,18 +54,17 @@
 
 ---
 
-## The Gutter
-
-<img src="assets/maybe-icon.svg" align="left" width="28" alt="Maybe, a small ink-blot creature"> &nbsp;**Maybe** is an ink blot that fills every blank with a confident guess. It's never run a query, read a diff, or waited on a retry — it just guesses, fast and sure of itself. Below are four claims about how I actually build. Maybe guesses first. Then you can check.
+<img src="assets/maybe-icon.svg" align="left" width="32" alt="Maybe, a small ink-blot creature"> &nbsp;**Maybe** is an ink blot that fills every blank with a confident guess. It's never run a query, read a diff, or waited on a retry — it just guesses, fast and sure of itself. Four claims about how I actually build follow. Maybe guesses first. Then you can check.
 
 <br clear="left">
+<br>
 
 ### Round 1 — does the router even need the model?
 
-> 🫧 **Maybe guesses:** *"Obviously the LLM decides which retrieval path to take — that's what LLMs are for."*
+> **Maybe guesses:** *"Obviously the LLM decides which retrieval path to take — that's what LLMs are for."*
 
 <details>
-<summary>✅ Trust Maybe</summary>
+<summary><b>Trust it</b></summary>
 <br>
 
 Sounds reasonable. Most RAG demos route that way.
@@ -68,7 +72,7 @@ Sounds reasonable. Most RAG demos route that way.
 </details>
 
 <details>
-<summary>🔍 Check the source</summary>
+<summary><b>Check the source</b></summary>
 <br>
 
 Maybe's wrong. In **SPACY**, a RAG system over the 297-page NASA Systems Engineering Handbook, the choice between the fast "Direct RAG" path and the slower "Agentic" rewrite→retrieve→grade→generate path happens in **pure Python** — keyword matching, an ambiguity check, and a FAISS similarity probe. Zero LLM calls spent deciding what to do before doing it.
@@ -80,10 +84,10 @@ Maybe's wrong. In **SPACY**, a RAG system over the 297-page NASA Systems Enginee
 
 ### Round 2 — what happens with no API key?
 
-> 🫧 **Maybe guesses:** *"Nothing. No key, no run — that's how every demo works."*
+> **Maybe guesses:** *"Nothing. No key, no run — that's how every demo works."*
 
 <details>
-<summary>✅ Trust Maybe</summary>
+<summary><b>Trust it</b></summary>
 <br>
 
 Fair assumption. A lot of them do fail that way.
@@ -91,7 +95,7 @@ Fair assumption. A lot of them do fail that way.
 </details>
 
 <details>
-<summary>🔍 Check the source</summary>
+<summary><b>Check the source</b></summary>
 <br>
 
 Not this one. **renew_intel** (Renewal Intelligence Engine) scores at-risk B2B accounts from six messy data sources. With no `HF_TOKEN` set, the LLM client falls back to deterministic offline heuristics and the full pipeline still runs end-to-end, writing the same JSON report and HTML dashboard. Add the token later and the identical code path calls the real model — no rewrite.
@@ -103,10 +107,10 @@ Not this one. **renew_intel** (Renewal Intelligence Engine) scores at-risk B2B a
 
 ### Round 3 — does "it works" mean anything?
 
-> 🫧 **Maybe guesses:** *"Looks fine to me — ran it once, nothing crashed."*
+> **Maybe guesses:** *"Looks fine to me — ran it once, nothing crashed."*
 
 <details>
-<summary>✅ Trust Maybe</summary>
+<summary><b>Trust it</b></summary>
 <br>
 
 Eyeballing five outputs is how most people check this. Can't blame it.
@@ -114,7 +118,7 @@ Eyeballing five outputs is how most people check this. Can't blame it.
 </details>
 
 <details>
-<summary>🔍 Check the source</summary>
+<summary><b>Check the source</b></summary>
 <br>
 
 **evalops** is a golden-dataset regression harness — unit tests, but for retrieval and generation quality. Shrinking one slice of a generation prompt (simulating a broken truncation) measurably drops faithfulness from 0.297 to 0.024 and answer-relevance from 0.788 to 0.084, flips both to `FAIL`, and the CI command exits 1. That's not a vibe check, it's a build gate.
@@ -126,10 +130,10 @@ Eyeballing five outputs is how most people check this. Can't blame it.
 
 ### Round 4 — who's actually answering?
 
-> 🫧 **Maybe guesses:** *"The AI, obviously — it's a chatbot, it answers from what it knows."*
+> **Maybe guesses:** *"The AI, obviously — it's a chatbot, it answers from what it knows."*
 
 <details>
-<summary>✅ Trust Maybe</summary>
+<summary><b>Trust it</b></summary>
 <br>
 
 That's what most chatbots do, and it's exactly why they get things confidently wrong.
@@ -137,7 +141,7 @@ That's what most chatbots do, and it's exactly why they get things confidently w
 </details>
 
 <details>
-<summary>🔍 Check the source</summary>
+<summary><b>Check the source</b></summary>
 <br>
 
 **AI Service Concierge** answers employee-benefits questions over WhatsApp/web. The model only classifies intent and phrases replies — identity, eligibility, availability, and booking are *always* resolved by backend APIs, never by the LLM's own "knowledge." Anything ambiguous, failed, or out-of-scope escalates to a human, and every action is written to an append-only audit trail.
@@ -150,13 +154,20 @@ That's what most chatbots do, and it's exactly why they get things confidently w
 <br>
 
 <a name="ask_maybe"></a>
-## 🫧 Ask Maybe
+<img src="assets/maybe-icon.svg" align="left" width="32" alt="Maybe, a small ink-blot creature"> &nbsp;
 
-Pick one and Maybe answers from a fixed, verified set — or says "I don't know," honestly, for anything else. A [GitHub Action](.github/workflows/ask-maybe.yml) replies and closes the issue automatically; the question is matched against an allowlist, never run as code.
+## Ask Maybe
+
+<br clear="left">
+
+Pick one and Maybe answers from a fixed, verified set — or says "I don't know," honestly, for anything else.
+
+> [!TIP]
+> A [GitHub Action](.github/workflows/ask-maybe.yml) replies and closes the issue automatically. The question is matched against an allowlist by exact lookup — never run as code, never interpolated into a shell command.
 
 <div align="center">
 
-**[→ Ask Maybe a question](https://github.com/SushVarma/SushVarma/issues/new?template=ask-maybe.yml)**
+**[Ask Maybe a question](https://github.com/SushVarma/SushVarma/issues/new?template=ask-maybe.yml)**
 
 </div>
 
@@ -168,10 +179,13 @@ Pick one and Maybe answers from a fixed, verified set — or says "I don't know,
 
 Not a claim, not a metric — just the part that doesn't get retrieved:
 
-- 😴 I protect my sleep on purpose. I've shipped better code at 9am after real rest than at midnight running on nothing, and I plan around that.
-- 📖 Webtoons and dramas, most days — my actual unwind, not a filler hobbies line.
-- 🗣️ Picking up Japanese (N5) and Korean (A1) — partly the dramas' fault, partly just liking the process of getting good at something slowly.
-- 👨‍👩‍👧 Family time is non-negotiable — it's where I recharge, not where I fit work in around.
+*I protect my sleep on purpose. I've shipped better code at 9am after real rest than at midnight running on nothing, and I plan around that.*
+
+*Webtoons and dramas, most days — my actual unwind, not a filler hobbies line.*
+
+*Picking up Japanese (N5) and Korean (A1) — partly the dramas' fault, partly just liking the process of getting good at something slowly.*
+
+*Family time is non-negotiable — it's where I recharge, not where I fit work in around.*
 
 <img src="assets/unindexed.svg" width="100%" alt="A mostly blank comic panel with one faint ink smudge in the corner. Caption: not everything is for retrieval.">
 
@@ -219,7 +233,8 @@ class LLMFactory:
                 return MockLLM()  # every project I ship runs with zero API keys
 ```
 
-`nlucron` itself is private company code — no link to give. This snippet is illustrative of the pattern, not a copy-paste of it.
+> [!IMPORTANT]
+> This snippet is illustrative of the pattern, not a copy-paste of `nlucron`, which is private company code — no link to give.
 
 </details>
 
@@ -250,7 +265,7 @@ class LLMFactory:
 
 <div align="center">
 
-📫 **sushvarma2@gmail.com** &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;|&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;|&nbsp; [GitHub](https://github.com/SushVarma)
+**sushvarma2@gmail.com** &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;|&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;|&nbsp; [GitHub](https://github.com/SushVarma)
 
 <sub>Full history of the previous README — stats widgets, badges, and all — is kept at <a href="README.previous.md">README.previous.md</a>.</sub>
 
