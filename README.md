@@ -21,11 +21,11 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 <summary><b>Pick your route</b> — recruiter, engineer, or founder</summary>
 <br>
 
-**Recruiter / hiring manager —** 1.7 years, first AI hire at my current company, built the infrastructure layer solo, currently serving 100,000+ daily users in production. Contact's above, I respond fast.
-
-**Engineer evaluating the work —** the projects below are real, with real code behind them, not badges. I'd rather you push back on an architecture call than take one at face value.
-
-**Founder / thinking about AI for your product —** I build the unglamorous 80% (retrieval quality, fallback behavior, auth, cost control) that makes the flashy 20% trustworthy enough to actually launch.
+| Route | |
+|---|---|
+| **Recruiter / hiring manager** | 1.7 years, first AI hire at my current company, built the infrastructure layer solo, currently serving 100,000+ daily users in production. Contact's above, I respond fast. |
+| **Engineer evaluating the work** | The projects below are real, with real code behind them, not badges. I'd rather you push back on an architecture call than take one at face value. |
+| **Founder / thinking about AI for your product** | I build the unglamorous 80% (retrieval quality, fallback behavior, auth, cost control) that makes the flashy 20% trustworthy enough to actually launch. |
 
 </details>
 
