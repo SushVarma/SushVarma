@@ -19,7 +19,9 @@ Mumbai, India &nbsp;·&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcr
 | **22s → ~45ms** | warm-query latency cut on a 24,000+ vector multi-tenant corpus — a cached layer, not a bigger machine. I built the eval harness that measured it and can walk through the methodology |
 | **45** | security-and-correctness regression tests I added after leading a full remediation pass (auth gaps, SSRF, cross-tenant isolation) |
 
-**Pick your route** — recruiter, engineer, or founder
+<img src="assets/maybe-icon.svg" align="left" width="28" alt="Maybe, a small ink-blot creature"> &nbsp;**Pick your route** — recruiter, engineer, or founder
+
+<br clear="left">
 
 | Route | |
 |---|---|
@@ -73,6 +75,8 @@ All personal, public work — not company code. Click a name for the repo.
 | **[evalops](https://github.com/SushVarma/evalops)** | A golden-dataset regression harness for RAG/agentic systems. Shrinking one slice of a generation prompt measurably drops faithfulness from 0.297 to 0.024 and answer-relevance from 0.788 to 0.084, flips both to `FAIL`, and the CI command exits 1 — a build gate, not a vibe check. | Hugging Face Inference API (Qwen2.5-7B-Instruct) as LLM-judge · FastAPI · golden-dataset CLI |
 | **[AI Service Concierge](https://github.com/SushVarma/AI-Service-Concierge)** | Answers employee-benefits questions over WhatsApp/web. The model only classifies intent and phrases replies — identity, eligibility, availability, and booking are always resolved by backend APIs, never the model's own "knowledge." Anything ambiguous escalates to a human, with every action logged to an audit trail. | FastAPI · provider-agnostic LLM (mock / Qwen2.5) · rule-based escalation + audit log |
 
+<img src="assets/unindexed.svg" width="100%" alt="A mostly blank comic panel with one faint ink smudge in the corner. Caption: not everything is for retrieval.">
+
 ---
 
 ## Certifications
@@ -93,3 +97,7 @@ All personal, public work — not company code. Click a name for the repo.
 **sushvarma2@gmail.com** &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/sushmavarma) &nbsp;|&nbsp; [Portfolio](https://portfolio-delta-seven-meqmzggcrf.vercel.app/) &nbsp;|&nbsp; [GitHub](https://github.com/SushVarma)
 
 </div>
+
+<br>
+
+<img src="assets/closing.svg" width="100%" alt="A comic panel at night, seam nearly closed, with only a thin sliver of the ink-blot creature Maybe still visible at the crack.">
